@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Depths — a roguelike deckbuilder</title>
+<meta name="description" content="Lanternfall Depths: a complete browser roguelike deckbuilder. Draft cards, climb a branching flooded spire, and relight the drowned sun.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div id="motes"></div></div>
+<header id="topbar">
+  <div class="brand"><span class="lantern" aria-hidden="true"><i></i></span><div><strong>Lanternfall Depths</strong><small id="seed-label"></small></div></div>
+  <div id="hud" class="hud" hidden>
+    <span class="pill" id="hud-hp" title="Health"></span>
+    <span class="pill" id="hud-gold" title="Gold"></span>
+    <span class="pill" id="hud-floor" title="Floor"></span>
+    <span id="hud-relics" class="relics" title="Relics"></span>
+    <span id="hud-potions" class="potions" title="Potions (click to use in combat)"></span>
+  </div>
+  <nav class="top-actions">
+    <button id="btn-deck" class="ghost" hidden>Deck <kbd>D</kbd></button>
+    <button id="btn-help" class="ghost">How to play</button>
+    <button id="btn-mute" class="ghost" aria-label="Toggle sound">🔊</button>
+    <button id="btn-restart" class="ghost" hidden>New run</button>
+  </nav>
+</header>
+<main id="app" aria-live="polite"></main>
+<div id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true"><button id="modal-close" class="ghost close" aria-label="Close">✕</button><div id="modal-body"></div></div></div>
+<div id="toast" hidden></div>
+<footer>Keyboard: <kbd>1</kbd>–<kbd>9</kbd> play card · <kbd>E</kbd> end turn · <kbd>D</kbd> deck · <kbd>M</kbd> mute · <kbd>Esc</kbd> cancel/close &nbsp;·&nbsp; Add <code>?seed=anything</code> to share a run.</footer>
+<script src="game.js"></script>
+</body>
+</html>
